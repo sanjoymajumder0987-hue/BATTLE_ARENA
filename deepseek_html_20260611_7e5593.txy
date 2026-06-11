@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>BATTLE ARENA | Next-Gen Gaming</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --primary: #00aaff;
+            --secondary: #bd00ff;
+            --success: #00ff88;
+            --accent-pink: #ff00c8;
+            --whatsapp: #25D366;
+            --bg: #030303;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --star-gold: #f1c40f;
+            --trophy-gold: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg);
+        }
+
+        body {
+            color: #fff;
+            overscroll-behavior: none;
+            background-image: url('https://i.ibb.co/xqJMRtf9/images.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .overlay {
+            background: linear-gradient(180deg, rgba(3, 3, 3, 0.75) 0%, rgba(3, 3, 3, 0.85) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: clamp(12px, 2.5vh, 24px) clamp(14px, 3.5vw, 24px);
+            gap: clamp(10px, 2vh, 20px);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Logo (big) --- */
+        .logo-wrap {
+            display: flex;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-bottom: 4px;
+        }
+        .logo-main {
+            width: clamp(75px, 15vh, 110px);
+            height: clamp(75px, 15vh, 110px);
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            transition: 0.4s var(--elastic);
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0, 170, 255, 0.25);
+            object-fit: cover;
+        }
+        .logo-main:hover { transform: translateY(-5px) scale(1.06); }
+        .logo-main:active { transform: scale(0.95); }
+
+        /* --- Title --- */
+        .hero {
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .hero h1 {
+            font-weight: 800;
+            font-size: clamp(1.7rem, 6vw, 2.6rem);
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        /* --- PORTRAIT PHONE MOCKUP (extra big) --- */
+        .phone-case {
+            width: clamp(200px, 50vw, 300px);
+            height: auto;
+            aspect-ratio: 9 / 19;
+            max-height: 70vh;
+            flex-shrink: 0;
+            background: #000;
+            border: 6px solid #1a1a1a;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: 0.4s var(--elastic);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+            position: relative;
+            margin: 5px 0;
+        }
+        .phone-case:hover { transform: translateY(-8px); }
+        .phone-case:active { transform: scale(0.98); }
+
+        .slider-wrap {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: 0.5s cubic-bezier(0.8, 0, 0.2, 1);
+            will-change: transform;
+        }
+        .slider-wrap img {
+            min-width: 100%;
+            flex: 0 0 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        /* --- Buttons (no shimmer, clean) --- */
+        .btn-box {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(10px, 2vh, 14px);
+            align-items: center;
+            padding: 0 clamp(5px, 2vw, 15px);
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 400px;
+        }
+        .btn-premium {
+            width: 100%;
+            max-width: 360px;
+            padding: clamp(13px, 2.2vh, 18px) clamp(16px, 3.5vw, 24px);
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: 0.3s var(--elastic);
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: clamp(0.8rem, 1.7vw, 0.95rem);
+            position: relative;
+            white-space: nowrap;
+            color: #fff;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(6px);
+        }
+        .btn-premium:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.2);
+        }
+        .btn-premium:active { transform: scale(0.97); }
+
+        .btn-dl {
+            background: linear-gradient(135deg, var(--primary) 0%, #0066ff 100%);
+            color: #fff;
+            border: none;
+            font-weight: 800;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(0, 170, 255, 0.35);
+        }
+        .btn-dl:hover {
+            box-shadow: 0 15px 35px rgba(0, 170, 255, 0.55);
+        }
+
+        .btn-wa {
+            background: var(--whatsapp);
+            border: none;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+        }
+        .btn-wa:hover {
+            background: #1ebc57;
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.55);
+        }
+
+        .icon-svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        /* --- Stats Bento --- */
+        .stats-bento {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(8px, 2vh, 14px);
+            padding: 0 clamp(5px, 2vw, 15px);
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 460px;
+        }
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: clamp(14px, 3vh, 22px) clamp(10px, 2.5vw, 16px);
+            border-radius: 20px;
+            transition: 0.3s var(--elastic);
+            text-align: center;
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .stat-card:hover { background: rgba(255, 255, 255, 0.1); }
+        .stat-card:active { transform: scale(0.97); }
+        .stat-card h2 {
+            font-size: clamp(1.3rem, 3.2vw, 1.8rem);
+            font-weight: 800;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stat-card small {
+            font-size: clamp(0.65rem, 1.3vw, 0.8rem);
+            color: #aaa;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .stat-dl:hover h2 { color: var(--primary); }
+        .stat-user:hover h2 { color: var(--secondary); }
+        .stat-likes:hover .rating-star { color: var(--star-gold); }
+        .stat-rank:hover .trophy-icon { color: var(--trophy-gold); }
+
+        /* Rating & Trophy SVG inside cards */
+        .rating-star {
+            color: var(--star-gold);
+            transition: 0.3s;
+        }
+        .trophy-icon {
+            color: var(--trophy-gold);
+            transition: 0.3s;
+        }
+
+        /* --- Core Features (square, round, same size, 2 per line) --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(8px, 2vh, 14px);
+            padding: 0 clamp(5px, 2vw, 15px);
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+        .feat-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            aspect-ratio: 1 / 1;
+            border-radius: 20px;
+            transition: 0.3s var(--elastic);
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .feat-card:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--primary); }
+        .feat-card:active { transform: scale(0.97); }
+        .feat-card svg {
+            width: 30px;
+            height: 30px;
+            fill: var(--primary);
+            transition: 0.3s;
+        }
+        .feat-card:hover svg { fill: #fff; transform: scale(1.2); }
+        .feat-card h4 {
+            font-size: clamp(0.65rem, 1.3vw, 0.8rem);
+            font-weight: 700;
+            color: #ddd;
+            letter-spacing: 0.3px;
+            margin: 0;
+        }
+
+        /* --- Modal Popup --- */
+        #featureModal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        #featureModal.active { display: flex; }
+        .modal-content {
+            background: #111;
+            border: 2px solid var(--primary);
+            padding: clamp(20px, 4vh, 30px);
+            border-radius: 22px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            animation: modalIn 0.4s var(--elastic);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+        @keyframes modalIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-content h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 800;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+        }
+        .modal-content p {
+            color: #ccc;
+            font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+            line-height: 1.6;
+        }
+        .close-btn {
+            margin-top: 18px;
+            padding: 10px 28px;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+        }
+        .close-btn:hover { opacity: 0.9; }
+        .close-btn:active { transform: scale(0.96); }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive tweaks */
+        @media screen and (max-height: 600px) {
+            .phone-case {
+                width: clamp(150px, 40vw, 200px);
+                aspect-ratio: 9/19;
+            }
+            .btn-premium { padding: 8px 14px; font-size: 0.7rem; }
+            .stats-bento { gap: 4px; }
+            .stat-card { padding: 8px 6px; border-radius: 14px; }
+            .features-grid { gap: 5px; }
+            .feat-card { border-radius: 14px; }
+            .overlay { gap: 6px; padding: 6px 10px; }
+            .hero h1 { font-size: 1.3rem; }
+        }
+        @media screen and (orientation: landscape) and (max-height: 500px) {
+            .overlay { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+            .phone-case {
+                width: clamp(100px, 25vw, 150px);
+                height: auto;
+                aspect-ratio: 9/19;
+                order: 1;
+            }
+            .logo-wrap, .hero { order: 0; flex-basis: 100%; }
+            .btn-box { order: 2; flex-direction: row; flex-wrap: wrap; max-width: 280px; }
+            .stats-bento { order: 3; max-width: 280px; }
+            .features-grid { order: 4; max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="mainOverlay">
+        <!-- Logo -->
+        <header class="logo-wrap reveal active">
+            <img src="https://i.ibb.co/Zbbzb9m/IMG-20260611-071002.png"
+                 alt="Battle Arena Logo"
+                 class="logo-main"
+                 loading="eager"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'width:clamp(75px,15vh,110px);height:clamp(75px,15vh,110px);border-radius:50%;border:3px solid var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:2.2rem;color:var(--primary);\'>BA</div>';">
+        </header>
+
+        <!-- Title -->
+        <div class="hero reveal">
+            <h1>BATTLE ARENA</h1>
+        </div>
+
+        <!-- BIG PORTRAIT PHONE PREVIEW -->
+        <div class="phone-case reveal" id="phoneMockup">
+            <div class="slider-wrap" id="slider">
+                <img src="https://i.ibb.co/KcCBrjgy/IMG-20260611-062528.jpg" alt="Screenshot 1" loading="eager">
+                <img src="https://i.ibb.co/nNZ7KPZN/IMG-20260611-062554.jpg" alt="Screenshot 2" loading="lazy">
+                <img src="https://i.ibb.co/xb1yHGD/IMG-20260611-062619.jpg" alt="Screenshot 3" loading="lazy">
+                <img src="https://i.ibb.co/My5k03Ch/IMG-20260611-065038.jpg" alt="Screenshot 4" loading="lazy">
+            </div>
+        </div>
+
+        <!-- Buttons with SVG icons (no emojis) -->
+        <div class="btn-box reveal">
+            <a href="https://github.com/seppexff-sudo/esports/raw/refs/heads/main/E-Sports_1.0.0.apk"
+               class="btn-premium btn-dl"
+               download
+               target="_blank"
+               rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                DOWNLOAD APK
+            </a>
+            <a href="https://whatsapp.com/channel/0029VaYourChannelID"
+               class="btn-premium btn-wa"
+               target="_blank"
+               rel="noopener noreferrer">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                WHATSAPP CHANNEL
+            </a>
+        </div>
+
+        <!-- Stats Bento (no emojis, using colored SVGs) -->
+        <div class="stats-bento reveal">
+            <div class="stat-card stat-dl" onclick="showDetail('Downloads','Over 5 million warriors already installed Battle Arena. Join the legion!')">
+                <h2><span class="counter" data-target="5000000">0</span>+</h2>
+                <small>DOWNLOADS</small>
+            </div>
+            <div class="stat-card stat-user" onclick="showDetail('Active Players','1.2 million daily players battling worldwide.')">
+                <h2><span class="counter" data-target="1200000">0</span>+</h2>
+                <small>ACTIVE USERS</small>
+            </div>
+            <div class="stat-card stat-likes" onclick="showDetail('Player Rating','Rated 4.8 stars by over 850,000 reviews.')">
+                <h2>
+                    <svg class="rating-star" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    4.8
+                </h2>
+                <small>RATING</small>
+            </div>
+            <div class="stat-card stat-rank" onclick="showDetail('Global Rank','Top #3 in action games across 40+ countries.')">
+                <h2>
+                    <svg class="trophy-icon" width="24" height="24" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+                    #3
+                </h2>
+                <small>GLOBAL RANK</small>
+            </div>
+        </div>
+
+        <!-- Core Features (8 square cards, 2 per line) with SVG icons -->
+        <div class="features-grid reveal">
+            <div class="feat-card" onclick="showDetail('Blazing Performance','120 FPS gameplay, zero lag on any device.')">
+                <svg viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.07-.12.08-.16.18-.3.28-.44.1-.14.21-.28.31-.42.2-.27.42-.54.64-.81.44-.54.88-1.08 1.31-1.62.2-.25.4-.5.59-.75.19-.25.38-.5.56-.75.18-.25.36-.5.53-.75.17-.25.34-.5.5-.75.16-.25.32-.5.47-.75.15-.25.3-.5.43-.75.13-.25.26-.5.38-.75l.1-.2.01-.01c.15-.37.26-.78.34-1.2.02-.1.03-.2.04-.3.01-.1.02-.2.02-.3.01-.1.01-.21.01-.31V6h2l-1 7h3.5c.58 0 .57.32.38.66-.19.34-.05.08-.07.12-.08.16-.18.3-.28.44-.1.14-.21.28-.31.42-.2.27-.42.54-.64.81-.44.54-.88 1.08-1.31 1.62-.2.25-.4.5-.59.75-.19.25-.38.5-.56.75-.18.25-.36.5-.53.75-.17.25-.34.5-.5.75-.16.25-.32.5-.47.75-.15.25-.3.5-.43.75-.13.25-.26.5-.38.75l-.1.2-.01.01c-.15.37-.26.78-.34 1.2-.02.1-.03.2-.04.3-.01.1-.02.2-.02.3-.01.1-.01.21-.01.31z"/></svg>
+                <h4>120 FPS</h4>
+            </div>
+            <div class="feat-card" onclick="showDetail('Real-Time PvP','Fight players globally in intense 5v5 battles.')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                <h4>ONLINE PVP</h4>
+            </div>
+            <div class="feat-card" onclick="showDetail('HD Graphics','Stunning console-quality visuals with dynamic effects.')">
+                <svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+                <h4>HD GRAPHICS</h4>
+            </div>
+            <div class="feat-card" onclick="showDetail('Weekly Updates','New heroes, maps and events every week.')">
+                <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                <h4>UPDATES</h4>
+            </div>
+            <div class="feat-card" onclick="showDetail('Clan Wars','Form clans, dominate territories, and earn exclusive rewards.')">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <h4>CLAN WARS</h4>
+            </div>
+            <div class="feat-card" onclick="showDetail('Full Customization','Personalize weapons, skins, and loadouts to match your style.')">
+                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                <h4>CUSTOMIZATION</h4>
+            </div>
+            <div class="feat-card" onclick="showDetail('Esports Ready','Built-in tournament mode with live streaming support.')">
+                <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
+                <h4>ESPORTS</h4>
+            </div>
+            <div class="feat-card" onclick="showDetail('Offline Mode','Enjoy training and story missions without internet.')">
+                <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4s1.79-4 4-4h.71C7.37 7.69 9.48 6 12 6c3.04 0 5.5 2.46 5.5 5.5v.5H19c1.66 0 3 1.34 3 3s-1.34 3-3 3z"/></svg>
+                <h4>OFFLINE</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="featureModal" onclick="if(event.target===this) closeDetail();">
+        <div class="modal-content">
+            <h3 id="modalTitle">Feature Name</h3>
+            <p id="modalDesc">Explanation...</p>
+            <button class="close-btn" onclick="closeDetail()">CLOSE</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal
+        function showDetail(title, desc) {
+            const modal = document.getElementById('featureModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            modal.classList.add('active');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDetail() {
+            const modal = document.getElementById('featureModal');
+            modal.classList.remove('active');
+            modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
+
+        // Slider
+        const slider = document.getElementById('slider');
+        const totalSlides = slider.querySelectorAll('img').length;
+        let idx = 0;
+        function goToSlide(index) {
+            idx = ((index % totalSlides) + totalSlides) % totalSlides;
+            slider.style.transform = `translateX(-${idx * 100}%)`;
+        }
+        setInterval(() => goToSlide(idx + 1), 3000);
+
+        const phone = document.getElementById('phoneMockup');
+        let startX = 0;
+        phone.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].screenX; }, { passive: true });
+        phone.addEventListener('touchend', (e) => {
+            const diff = startX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) goToSlide(idx + 1);
+                else goToSlide(idx - 1);
+            }
+        });
+
+        // Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('active');
+            observer.observe(el);
+        });
+
+        // Counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.getAttribute('data-target');
+                    if (isNaN(target)) return;
+                    let current = 0;
+                    const steps = 50;
+                    const increment = target / steps;
+                    const stepTime = 1800 / steps;
+                    let step = 0;
+                    function update() {
+                        if (step < steps) {
+                            current += increment;
+                            el.innerText = Math.floor(current).toLocaleString();
+                            step++;
+                            setTimeout(update, stepTime);
+                        } else {
+                            el.innerText = target.toLocaleString();
+                        }
+                    }
+                    update();
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+        // Prevent double-tap zoom
+        document.querySelectorAll('.btn-premium, .feat-card, .stat-card').forEach(el => {
+            el.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) e.preventDefault();
+            }, { passive: false });
+        });
+    </script>
+</body>
+</html>
